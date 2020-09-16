@@ -1,12 +1,11 @@
 
-# Deep Iterative Frame Interpolation for Full-frame Video Stabilization  
+# [Deep Iterative Frame Interpolation for Full-frame Video Stabilization](https://www.groundai.com/project/deep-iterative-frame-interpolation-for-full-frame-video-stabilization)  
 JINSOO CHOI and IN SO KWEON, KAIST, Republic of Korea  
-[TOG20](https://arxiv.org/pdf/1909.02641.pdf)   
-[ICCVW19](https://ieeexplore.ieee.org/abstract/document/9022415)
+[TOG20](https://arxiv.org/pdf/1909.02641.pdf)   /  [ICCVW19](https://ieeexplore.ieee.org/abstract/document/9022415)
 
 ## Introduction
 
-Approaches: 
+**Existing Approaches**: 
 - 3D (Liu et al., [2009](http://gvv.mpi-inf.mpg.de/teaching/gvv_seminar_2012/papers/Content-Preserving%20Warps%20for%203D%20Video%20Stabilization.pdf), [2012](https://ieeexplore.ieee.org/document/6247662); Zhou et al., [2013](https://ieeexplore.ieee.org/document/6619142))
 - 2.5D (Liu et al., [2011](http://web.cecs.pdx.edu/~fliu/project/subspace_stabilization/), [2013a](http://web.cecs.pdx.edu/~fliu/project/joint-subspace/); Goldstein and Fattal, [2012](https://www.cse.huji.ac.il/~raananf/projects/stab/paper.pdf))
 - 2D (Liu et al., [SteadyFlow 2014](https://ieeexplore.ieee.org/document/6909932?arnumber=6909932), [Meshflow 2016](http://www.liushuaicheng.org/eccv2016/meshflow.pdf)/[poster](http://www.eccv2016.org/files/posters/P-4A-28.pdf)/[github](https://github.com/sudheerachary/Mesh-Flow-Video-Stabilization), [2013b](http://www.liushuaicheng.org/SIGGRAPH2013/index.htm)/[github](https://github.com/SuTanTank/BundledCameraPathVideoStabilization))
@@ -21,5 +20,38 @@ unsupervised 방식으로 훈련될 수 있어 대응되는 안정적인 GT를 �
 
 ![Fig2](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig2.png)
 
+
+
+**Contributions**:  
+1. 거의 실시간으로 cropping 없이 full-frame video stabilization 가능하다.
+2. unsupervised manner로 학습하여 안정적인 GT 비디오가 필요하지 않다.
+3. frame interpolation 기법을 사용하여 시각적 왜곡 (wobbling artifacts)을 줄인다.
+
+
+## Related Work
+
+**3D methods**: 안정화를 위해 3D 공간에서 카메라 궤적(trajectory)을 모델링한다.   
+- Structure from Motion (SfM) (Liu et al., 2009),   
+- depth information (Liu et al., 2012),   
+- 3D plane constraints (Zhou et al., 2013),   
+- projective 3D reconstruction (Buehler et al., 2001),   
+- light field (Smith et al., 2009),   
+- 3D rotation estimation via gyroscope (Karpenko et al., 2011; Bell et al., 2014; Ovrén and Forssén, 2015) 
+
+
+**2.5D approaches**: 3D 모델의 부분 정보를 사용하며, 재구성 실패 차례를 처리할 수 있다.
+- Liu et al., 2011: 3D constraints을 유지하기 위해 subspace constraints를 통해 long feature tracks를 smoothing 하는 반면,
+- Liu et al., 2013a (extension): stereoscopic videos에 접근 방식을 적용
+- Goldstein et al., 2012: epipolar transfer을 통해 feature track 길이를 향상시킨다.
+
+3D 및 2.5D 방법의 장점은 강력한 안정화 효과를 제공한다. 
+
+
+**2D methods**: 일반적으로 비디오 프레임에 2D linear transform을 적용하여 효율적이고 강건하게 수행된다.
+- Early works  
+  - Matsushita et al., 2006; Chen et al., 2008: 
+- Recent works 
+  - Grundmann et al., 2011:
+  - Grundmann et al., 2012
 
 
