@@ -78,7 +78,7 @@ unsupervised 방식으로 훈련될 수 있어 대응되는 안정적인 GT를 �
 DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 맥락에서 video stabilization을 수행한다. 이로 인해 왜곡이 최소화되는 반면, copping이 필요로하지 않다. 게다가, unspervised manner로 학습되고, GT 비디오를 필요로 하지 않는다.
 
 
-## PROPOSED METHOD: DIFRINT
+## Proposed Method: DIFRINT
 이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 
 
 
