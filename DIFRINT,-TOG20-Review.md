@@ -100,9 +100,9 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 ### Quantitative evaluation
 
-**Cropping ratio**
-**Distortion value**
-**Stability score**
+**Cropping ratio**  
+**Distortion value**  
+**Stability score**  
 
 #### Quantitative results
 
