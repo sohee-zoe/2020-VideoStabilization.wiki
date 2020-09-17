@@ -86,7 +86,8 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 
 이 방법은 여러 번 반복해서 interpolation을 적용하면 안정화 효과를 높일 수 있다. 그러한 방법을 구현하는 가장 간단한 방법은 단순히 deep frame interpolation architecture를 고안하는 것이다. Fig. 3 (b)에서 볼 수 있듯이, 두 프레임이 주어지면, bidirectional optical flow을 통해 서로 _반절씩_ (×0.5로 표시됨) warping 된다 (PWC-Net [Sun et al. 2018]).  
-they are warped 'toward' each other _halfway_ (denoted as ‘×0.5’) via bidirectional optical flow (PWC-NET).  
+> they are warped 'toward' each other _halfway_ (denoted as ‘×0.5’) via bidirectional optical flow (PWC-NET).  
+
 좀 더 구체적으로 말하면, ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})은 ![equ](https://latex.codecogs.com/gif.latex?f_{i+1})의 반절 (halfway)로 warping 되는 반면, ![equ](https://latex.codecogs.com/gif.latex?f_{i+1}) 또한 ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})의 반절 (halfway)로 warping 되어서 warped frames ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})를 생성한다. 즉, ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})는 ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})와 ![equ](https://latex.codecogs.com/gif.latex?f_{i+1})에서 각각 발생하는 중간 지점을 나타낸다. 그런 다음, 중간 지점 프레임들 (halfway point frames) ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})를 CNN (U-Net architecture)에 입력으로 하여 중간 프레임 (middle frame) ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성한다. U-Net module은 다양한 스케일의 정보가 어떻게 결합되어야 하는지를 배울 수 있으며, global low-resolution information으로 local high-resolution을 예측할 수 있게 한다. warped images는 holes or unseen regions을 포함할 수 있으므로 서로 보완을 위해 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+}) 둘 다 사용하여 CNN을 학습한다.  
 
 
