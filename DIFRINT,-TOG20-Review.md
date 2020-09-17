@@ -1,5 +1,5 @@
 
-# [Deep Iterative Frame Interpolation for Full-frame Video Stabilization](https://www.groundai.com/project/deep-iterative-frame-interpolation-for-full-frame-video-stabilization/1)  
+# [Deep Iterative Frame Interpolation for Full-frame Video Stabilization](https://www.groundai.com/project/deep-iterative-frame-interpolation-for-full-frame-video-stabilization)  
 JINSOO CHOI and IN SO KWEON, KAIST, Republic of Korea  
 [TOG20](https://arxiv.org/pdf/1909.02641.pdf)   /  [ICCVW19](https://ieeexplore.ieee.org/abstract/document/9022415)  /  [github](https://github.com/jinsc37/DIFRINT)
 
