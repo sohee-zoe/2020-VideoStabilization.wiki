@@ -82,7 +82,7 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 
 ## Proposed Method: DIFRINT
-이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 2D 방법으로 간주될 수 있는데, 각 연속 프레임은 인접 프레임을 활용하여 frame interpolation을 거친다. 본문에서 interpolated frame과 middle frame은 동의어로 사용된다.
+이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 2D 방법으로 간주될 수 있는데, 각 연속 프레임은 인접 프레임을 활용하여 frame interpolation을 거친다. 본문에서 interpolated frame과 middle frame은 동의어로 사용된다.  
 
 
 이 방법은 여러 번 반복해서 interpolation을 적용하면 안정화 효과를 높일 수 있다. 그러한 방법을 구현하는 가장 간단한 방법은 단순히 deep frame interpolation architecture를 고안하는 것이다. Fig. 3 (b)에서 볼 수 있듯이, 두 프레임이 주어지면, bidirectional optical flow을 통해 서로 _반절씩_ (×0.5로 표시됨) warping 된다 (PWC-Net [Sun et al. 2018]).  
@@ -90,7 +90,8 @@ they are warped 'toward' each other _halfway_ (denoted as ‘×0.5’) via bidir
 좀 더 구체적으로 말하면, ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})은 ![equ](https://latex.codecogs.com/gif.latex?f_{i+1})의 반절 (halfway)로 warping 되는 반면, ![equ](https://latex.codecogs.com/gif.latex?f_{i+1}) 또한 ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})의 반절 (halfway)로 warping 되어서 warped frames ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})를 생성한다. 즉, ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})는 ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})와 ![equ](https://latex.codecogs.com/gif.latex?f_{i+1})에서 각각 발생하는 중간 지점을 나타낸다. 그런 다음, 중간 지점 프레임들 (halfway point frames) ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})를 CNN (U-Net architecture)에 입력으로 하여 중간 프레임 (middle frame) ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성한다. U-Net module은 다양한 스케일의 정보가 어떻게 결합되어야 하는지를 배울 수 있으며, global low-resolution information으로 local high-resolution을 예측할 수 있게 한다. warped images는 holes or unseen regions을 포함할 수 있으므로 서로 보완을 위해 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+}) 둘 다 사용하여 CNN을 학습한다.  
 
 
-위에서 설명한 deep frame interpolationd 방법은 Fig. 4와 같이 여러 번 반복하면 blur가 누적된다. 이는 여러 번 반복을 통해 미세한 디테일에 대한 정보가 손실되기 때문이다. blur accumulation을 방지하기 위해 ![equ](http://latex.codecogs.com/svg.latex?f_{int}) 쪽으로 warping된 original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})와 ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 함께 다른 CNN (ResNet architecture)의 입력으로 하여 final middle frame ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})을 생성한다.
+위에서 설명한 deep frame interpolationd 방법은 Fig. 4와 같이 여러 번 반복하면 blur가 누적된다. 이는 여러 번 반복을 통해 미세한 디테일에 대한 정보가 손실되기 때문이다. blur accumulation을 방지하기 위해 ![equ](http://latex.codecogs.com/svg.latex?f_{int}) 쪽으로 warping된 original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})와 ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 함께 다른 CNN (ResNet architecture)의 입력으로 하여 final middle frame ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})을 생성한다. original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})는 모든 iteration에 사용된다. 따라서 여러 번 반복해도 original frame에 미세한 detail이 포함되어 있기 때문에 resampling error가 발생하지 않는다. ResNet 구조는 residual learning mechanism을 통해 세부적인 디테일에서 에러를 최소화하는 데 매우 적합하다.  
+요약하자면, frame interpolation은 CNN에 제공된 두 프레임을 서로 반쯤 warping 하고 CNN에 입력으로 넣어 ‘intermediate frame’ ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성한다. 그리고 나서, ![equ](http://latex.codecogs.com/svg.latex?f_{int})는 original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})이 warping 된 것을 참고하여 다른 CNN에 ![equ](http://latex.codecogs.com/svg.latex?f_{int})와 함께 입력으로 하여 최종적으로 interpolated frame ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})을 생성한다.
 
 ![Fig3](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig3.png)
 
@@ -99,7 +100,9 @@ they are warped 'toward' each other _halfway_ (denoted as ‘×0.5’) via bidir
 이 접근방식의 주요한 장점은 unsupervised learning을 통한 video stabilization을 해결하기 위해 deep learning과 frame interpolation을 이용한다는 것이다.
 
 #### Training scheme
-제안된 프레임워크의 목적은 error accumulation 없이 중간 프레임을 생성하는 것이다. 따라서 training scheme의 목표는 그러한 interpolation quality를 산출할 수 있도록 프레임워크를 적절하게 training 하는 것이다. training scheme을 이해하려면 먼저 test scheme을 이해해야 한다. 위에서 설명한 것처럼, 실제 interpolation은 두 프레임을 서로 반쯤 warping 하고 U-Net 구조를 통해 입력으로 넣어 ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성함으로써 구현된다. 
+제안된 프레임워크의 목적은 error accumulation 없이 중간 프레임을 생성하는 것이다. 따라서 training scheme의 목표는 그러한 interpolation quality를 산출할 수 있도록 프레임워크를 적절하게 training 하는 것이다. training scheme을 이해하려면 먼저 test scheme을 이해해야 한다. 위에서 설명한 것처럼, 실제 interpolation은 두 프레임을 서로 반쯤 warping 하고 U-Net 구조를 통해 입력으로 넣어 ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성함으로써 구현된다. error나 blurring을 방지하기 위해 original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})을 ![equ](http://latex.codecogs.com/svg.latex?f_{int}) 쪽으로 warping 해서 ResNet 구조를 통해 입력으로 넣어 ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})을 생성한다. 이 모델을 학습할 때 문제가 발생한다. 즉, GT middle frame이 존재하지 않는다. 인접한 프레임 ![equ](http://latex.codecogs.com/svg.latex?f_{i-1})와 ![equ](http://latex.codecogs.com/svg.latex?f_{i+1}) 사이의 중간 지점이 되는 것을 보장하지 않기 때문에 단순히 ![equ](http://latex.codecogs.com/svg.latex?f_{i})를 GT로 사용할 수 없다. 따라서, ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})은 loss를 비교하고 계산할 수 있는 근거가 없다.  
+
+
 
 
 #### Testing scheme  
