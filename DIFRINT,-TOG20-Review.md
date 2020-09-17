@@ -1,7 +1,7 @@
 
 # [Deep Iterative Frame Interpolation for Full-frame Video Stabilization](https://www.groundai.com/project/deep-iterative-frame-interpolation-for-full-frame-video-stabilization)  
 JINSOO CHOI and IN SO KWEON, KAIST, Republic of Korea  
-[TOG20](https://arxiv.org/pdf/1909.02641.pdf)   /  [ICCVW19](https://ieeexplore.ieee.org/abstract/document/9022415)  /  [github](https://github.com/jinsc37/DIFRINT)  
+[TOG20](https://arxiv.org/pdf/1909.02641.pdf)  [2](https://deepai.org/publication/deep-iterative-frame-interpolation-for-full-frame-video-stabilization)   /  [ICCVW19](https://ieeexplore.ieee.org/abstract/document/9022415)  /  [github](https://github.com/jinsc37/DIFRINT)  
 
 [Video Frame Interpolation -- Interpolation Operations](http://www.visionbib.com/bibliography/motion-i774vin1.html)
 
@@ -51,9 +51,32 @@ unsupervised 방식으로 훈련될 수 있어 대응되는 안정적인 GT를 �
 
 **2D methods**: 일반적으로 비디오 프레임에 2D linear transform을 적용하여 효율적이고 강건하게 수행된다.
 - Early works  
-  - Matsushita et al., 2006; Chen et al., 2008: 
+  - Matsushita et al., 2006; Chen et al., 2008: motion smoothing을 위해 lowpass filter를 적용하는 동시에 motion inpainting을 통해 full-frame capabilities를 제공한다.
 - Recent works 
-  - Grundmann et al., 2011:
-  - Grundmann et al., 2012
+  - Grundmann et al., 2011: L1-norm optimization을 적용하여 cinematography motion으로 구성된 smooth camera path를 계산한다.
+  - Grundmann et al., 2012: rolling shutter effects를 보상하기 위해 아이디어 확장
+  - Liu et al., 2013b: 공간적으로 다양한 모션을 위해 multiple local camera paths의 camera trajectory를 모델링
+  - Liu et al., 2014: feature tracks 보다 pixel profiles를 스무딩하는 것을 제안
+  - Liu et al., 2016: mesh profiles의 보다 효과적인 smoothing으로 확장
+  - Liu et al., 2017: video coding으로 확장
+  - Huang et al., 2018: camera motion search의 효율성을 개선하기 위해 video coding 사용
 
 
+**Other techniques**
+- Wang et al., 2013: generate smooth camera motion을 위해 spatiotemporal optimization 적용
+- Baie et al., 2014: generate smooth camera motion을 위해 user interaction 적용
+
+**Online video stabilization methods**
+- Liu et al., 2017, 2016; Wang et al., 2018; Xu et al., 2018: 모델에서 생성된 과거 프레임을 사용하여 현재의 안정화된 파라미터를 추정한다.
+
+  - **Deep learning-based approaches**: 오프라인 방식이 더 나은 결과를 보여주지만 딥러닝 기반 접근 방식은 유망한 결과를 보여준다.
+    - 명시적으로 camera path를 계산하는 대신 supervised learning approach을 모델링한다.
+    - Wang et al., 2018: video stabilization를 위해 stability와 temporal loss terms를 정의하여 supervised learning framework을 제안한다. 이 작업은 labeled dataset (unstable & stable video sets)이 제공한다.
+    - Xu et al., 2018: supervised manner로 학습된 adversarial network을 제안한다. 이 네트워크는 안정화된 프레임을 생성하기 위해 adversarial network를 통해 warping parameters를 추정한다.
+
+
+DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 맥락에서 video stabilization을 수행한다. 이로 인해 왜곡이 최소화되는 반면, copping이 필요로하지 않다. 게다가, unspervised manner로 학습되고, GT 비디오를 필요로 하지 않는다.
+
+
+## PROPOSED METHOD: DIFRINT
+이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 
