@@ -80,3 +80,38 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 ## PROPOSED METHOD: DIFRINT
 이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 
+
+
+### Unsupervised learning framework
+
+#### Training scheme  
+
+#### Testing scheme  
+
+#### Loss functions  
+
+
+### Implementation
+#### Training settings
+#### Testing settings
+
+
+## Experiments
+
+### Quantitative evaluation
+
+**Cropping ratio**
+**Distortion value**
+**Stability score**
+
+#### Quantitative results
+
+### Visual comparison
+
+### User study
+
+
+## Limitations & Discussion
+
+## Conclusion
+
