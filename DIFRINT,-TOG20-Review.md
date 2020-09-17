@@ -4,7 +4,9 @@ JINSOO CHOI and IN SO KWEON, KAIST, Republic of Korea
 [TOG20](https://arxiv.org/pdf/1909.02641.pdf)  /  [ICCVW19](https://ieeexplore.ieee.org/abstract/document/9022415)  /  [github](https://github.com/jinsc37/DIFRINT)  
 ![](https://www.groundai.com/project/deep-iterative-frame-interpolation-for-full-frame-video-stabilization)
 
-[Video Frame Interpolation -- Interpolation Operations](http://www.visionbib.com/bibliography/motion-i774vin1.html)
+[Video Frame Interpolation -- Interpolation Operations](http://www.visionbib.com/bibliography/motion-i774vin1.html)  
+
+
 
 ## Introduction
 
