@@ -53,11 +53,11 @@ unsupervised 방식으로 훈련될 수 있어 대응되는 안정적인 GT를 �
 - Early works  
   - Matsushita et al., 2006; Chen et al., 2008: motion smoothing을 위해 lowpass filter를 적용하는 동시에 motion inpainting을 통해 full-frame capabilities를 제공한다.
 - Recent works 
-  - Grundmann et al., 2011: L1-norm optimization을 적용하여 cinematography motion으로 구성된 smooth camera path를 계산한다.
+  - Grundmann et al., [2011}(https://ieeexplore.ieee.org/document/5995525): **L1-Stabilizer** L1-norm optimization을 적용하여 cinematography motion으로 구성된 smooth camera path를 계산한다.
   - Grundmann et al., 2012: rolling shutter effects를 보상하기 위해 아이디어 확장
   - Liu et al., 2013b: 공간적으로 다양한 모션을 위해 multiple local camera paths의 camera trajectory를 모델링
-  - Liu et al., 2014: feature tracks 보다 pixel profiles를 스무딩하는 것을 제안
-  - Liu et al., 2016: mesh profiles의 보다 효과적인 smoothing으로 확장
+  - Liu et al., (2014)[http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.650.7509]: **SteadyFlow** feature tracks 보다 pixel profiles를 스무딩하는 것을 제안
+  - Liu et al., (2016)[https://link.springer.com/chapter/10.1007%2F978-3-319-46466-4_48]: **MeshFlow** mesh profiles의 보다 효과적인 smoothing으로 확장
   - Liu et al., 2017: video coding으로 확장
   - Huang et al., 2018: camera motion search의 효율성을 개선하기 위해 video coding 사용
 
