@@ -82,7 +82,15 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 
 ## Proposed Method: DIFRINT
-이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 
+이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 2D 방법으로 간주될 수 있는데, 각 연속 프레임은 인접 프레임을 활용하여 frame interpolation을 거친다. 본문에서 interpolated frame과 middle frame은 동의어로 사용된다.
+
+
+이 방법은 여러 번 반복해서 interpolation을 적용하면 안정화 효과를 높일 수 있다. 그러한 방법을 구현하는 가장 간단한 방법은 단순히 deep frame interpolation architecture를 고안하는 것이다. Fig. 3 (b)에서 볼 수 있듯이, 두 프레임이 주어지면, bidirectional optical flow을 통해 서로 _중간 방향_ (×0.5로 표시됨)으로 warpping 된다 (PWC-Net [Sun et al. 2018]).  
+they are warped 'toward' each other _halfway_ (denoted as ‘×0.5’) via bidirectional optical flow (PWC-NET).  
+좀 더 구체적으로 말하면, ![equ](https://latex.codecogs.com/gif.latex?f_{i-1})
+
+
+![Fig3](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig3.png)
 
 
 ### Unsupervised learning framework
