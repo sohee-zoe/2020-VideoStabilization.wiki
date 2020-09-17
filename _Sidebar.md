@@ -1,4 +1,4 @@
-**[DIFRINT](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#quantitative-evaluation)**
+**[DIFRINT](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review)**
 * [Introduction](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#introduction)
 * [Related Work](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#related-work)
 * [Proposed Method: DIFRINT](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#proposed-method-difrint)
