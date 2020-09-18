@@ -111,7 +111,10 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 
 #### 3.1.2 Testing scheme  
-일단 training scheme이 pseudo-GT ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 reconstructing 함으로써 모델을 적절하게 학습시키면, actual frame interpolation을 test scheme에 적용할 수 있다. 인접 프레임 ![equ](http://latex.codecogs.com/svg.latex?f_{i-1})와 ![equ](http://latex.codecogs.com/svg.latex?f_{i+1})은 Fig. 3 (b)와 같이 서로를 향해 0.5 비율로 반쯤 warping 된다. frame interpolation 작업에는 연속 프레임을 반절씩 warping 하거나 중간 프레임을 에측하는 방법을 배우는 기술이 사용되었다 ([Meyer et al. 2015; Niklaus and Liu 2018; Niklaus et al. 2017a,b).
+일단 training scheme이 pseudo-GT ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 reconstructing 함으로써 모델을 적절하게 학습시키면, actual frame interpolation을 test scheme에 적용할 수 있다. 인접 프레임 ![equ](http://latex.codecogs.com/svg.latex?f_{i-1})와 ![equ](http://latex.codecogs.com/svg.latex?f_{i+1})은 Fig. 3 (b)와 같이 서로를 향해 0.5 비율로 반쯤 warping 된다. frame interpolation 작업에는 연속 프레임을 반절씩 warping 하거나 중간 프레임을 에측하는 방법을 배우는 기술이 사용되었다 ([Meyer et al. 2015; Niklaus and Liu 2018; Niklaus et al. 2017a,b). 실제로 비디오 시퀀스를가 주어지면 연속 프레임 3개 (![equ](http://latex.codecogs.com/svg.latex?f_{i-1}), ![equ](http://latex.codecogs.com/svg.latex?f_{i}), ![equ](http://latex.codecogs.com/svg.latex?f_{i+1}))를 프레임워크 입력으로 사용하여 stabilized frame outputs을 생성하고 첫 번째 프레임과 마지막 프레임은 그대로 유지한다. 이미 interpolated frames에 대해 반복적으로 방법을 적용하여 생성된 비디오 프레임을 더욱 stabilize 하는 옵션을 제공한다.  
+
+
+Iterative frame interpolation으로 시각적 안정성이 강화된다. 
 
 ![Fig5](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig5.png)
 ![Fig6](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig6.png)
