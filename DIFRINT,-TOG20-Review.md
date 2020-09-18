@@ -8,7 +8,7 @@ JINSOO CHOI and IN SO KWEON, KAIST, Republic of Korea
 
 
 
-## Introduction
+## 1 Introduction
 
 **Existing Approaches**: 
 - 3D (Liu et al., [2009](http://gvv.mpi-inf.mpg.de/teaching/gvv_seminar_2012/papers/Content-Preserving%20Warps%20for%203D%20Video%20Stabilization.pdf), [2012](https://ieeexplore.ieee.org/document/6247662); Zhou et al., [2013](https://ieeexplore.ieee.org/document/6619142))
@@ -33,7 +33,7 @@ unsupervised 방식으로 훈련될 수 있어 대응되는 안정적인 GT를 �
 3. frame interpolation 기법을 사용하여 시각적 왜곡 (wobbling artifacts)을 줄인다.
 
 
-## Related Work
+## 2 Related Work
 
 **3D methods**: 안정화를 위해 3D 공간에서 카메라 궤적(trajectory)을 모델링한다.   
 - Structure from Motion (SfM) (Liu et al., 2009),   
@@ -81,7 +81,7 @@ unsupervised 방식으로 훈련될 수 있어 대응되는 안정적인 GT를 �
 DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 맥락에서 video stabilization을 수행한다. 이로 인해 왜곡이 최소화되는 반면, copping이 필요로하지 않다. 게다가, unspervised manner로 학습되고, GT 비디오를 필요로 하지 않는다.
 
 
-## Proposed Method: DIFRINT
+## 3 Proposed Method: DIFRINT
 이 접근법의 핵심 아이디어는 주어진 비디오의 두 프레임 사이에 순차적으로 중간 프레임을 통합하여 시각적 안정성을 가져오는 것이다. 2D 방법으로 간주될 수 있는데, 각 연속 프레임은 인접 프레임을 활용하여 frame interpolation을 거친다. 본문에서 interpolated frame과 middle frame은 동의어로 사용된다.  
 
 
@@ -97,41 +97,44 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 ![Fig3](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig3.png)
 
 
-### Unsupervised learning framework
+### 3.1 Unsupervised learning framework
 이 접근방식의 주요한 장점은 unsupervised learning을 통한 video stabilization을 해결하기 위해 deep learning과 frame interpolation을 이용한다는 것이다.
 
-#### Training scheme
+#### 3.1.1 Training scheme
 제안된 프레임워크의 목적은 error accumulation 없이 중간 프레임을 생성하는 것이다. 따라서 training scheme의 목표는 그러한 interpolation quality를 산출할 수 있도록 프레임워크를 적절하게 training 하는 것이다. training scheme을 이해하려면 먼저 test scheme을 이해해야 한다. 위에서 설명한 것처럼, 실제 interpolation은 두 프레임을 서로 반쯤 warping 하고 U-Net 구조를 통해 입력으로 넣어 ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성함으로써 구현된다. error나 blurring을 방지하기 위해 original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})을 ![equ](http://latex.codecogs.com/svg.latex?f_{int}) 쪽으로 warping 해서 ResNet 구조를 통해 입력으로 넣어 ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})을 생성한다. 이 모델을 학습할 때 문제가 발생한다. 즉, GT middle frame이 존재하지 않는다. 인접한 프레임 ![equ](http://latex.codecogs.com/svg.latex?f_{i-1})와 ![equ](http://latex.codecogs.com/svg.latex?f_{i+1}) 사이의 중간 지점이 되는 것을 보장하지 않기 때문에 단순히 ![equ](http://latex.codecogs.com/svg.latex?f_{i})를 GT로 사용할 수 없다. 따라서, ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})은 loss를 비교하고 계산할 수 있는 근거가 없다.  
 
 
+이 시점에서, original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})의 공간적으로 translated version인 pseudo-GT frame ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 정의한다. Translation은 small random scale (frame width의 최대 1/8)로 임의 방향으로 수행된다. 학습은 인접한 프레임의 ![equ](http://latex.codecogs.com/svg.latex?f_{i-1})과 ![equ](http://latex.codecogs.com/svg.latex?f_{i+1})을 ![equ](http://latex.codecogs.com/svg.latex?f_{s}) 방향으로 warping하고 ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 _reconstruct_ 하는 것을 목표로 수행된다. 이러한 방법으로 U-Net은 두 개의 warped frames ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{-})와 ![equ](http://latex.codecogs.com/svg.latex?f_{w}^{+})으로 ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 reconstruct 하는 방법을 배우며, ResNet은 warped original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})으로 동일한 작업을 수행한다. 이러한 training scheme은 testing scheme에 따라 일반화 (generalize) 되며, _virtual middle frame_을 reconstructing 하는 것으로 볼 수 있다. training scheme의 개요는 Fig. 3 (a)에 나타나 있다.
 
 
-#### Testing scheme  
-
-#### Loss functions  
 
 
-### Implementation
-#### Training settings
-#### Testing settings
+#### 3.1.2 Testing scheme  
+
+#### 3.1.3 Loss functions  
 
 
-## Experiments
+### 3.2 Implementation
+#### 3.2.1 Training settings
+#### 3.2.2 Testing settings
 
-### Quantitative evaluation
+
+## 4 Experiments
+
+### 4.1 Quantitative evaluation
 
 **Cropping ratio**  
 **Distortion value**  
 **Stability score**  
 
-#### Quantitative results
+#### 4.1.1 Quantitative results
 
-### Visual comparison
+### 4.2 Visual comparison
 
-### User study
+### 4.3 User study
 
 
-## Limitations & Discussion
+## 5 Limitations & Discussion
 
-## Conclusion
+## 6 Conclusion
 
