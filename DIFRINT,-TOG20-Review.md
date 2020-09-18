@@ -95,6 +95,7 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 요약하자면, frame interpolation은 CNN에 제공된 두 프레임을 서로 반쯤 warping 하고 CNN에 입력으로 넣어 ‘intermediate frame’ ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성한다. 그리고 나서, ![equ](http://latex.codecogs.com/svg.latex?f_{int})는 original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})이 warping 된 것을 참고하여 다른 CNN에 ![equ](http://latex.codecogs.com/svg.latex?f_{int})와 함께 입력으로 하여 최종적으로 interpolated frame ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i})을 생성한다.
 
 ![Fig3](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig3.png)
+![Fig4](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig4.png)
 
 
 ### 3.1 Unsupervised learning framework
@@ -110,8 +111,17 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 
 #### 3.1.2 Testing scheme  
+일단 training scheme이 pseudo-GT ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 reconstructing 함으로써 모델을 적절하게 학습시키면, actual frame interpolation을 test scheme에 적용할 수 있다. 인접 프레임 ![equ](http://latex.codecogs.com/svg.latex?f_{i-1})와 ![equ](http://latex.codecogs.com/svg.latex?f_{i+1})은 Fig. 3 (b)와 같이 서로를 향해 0.5 비율로 반쯤 warping 된다. frame interpolation 작업에는 연속 프레임을 반절씩 warping 하거나 중간 프레임을 에측하는 방법을 배우는 기술이 사용되었다 ([Meyer et al. 2015; Niklaus and Liu 2018; Niklaus et al. 2017a,b).
+
+![Fig5](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig5.png)
+![Fig6](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig6.png)
+
 
 #### 3.1.3 Loss functions  
+
+
+![Fig7](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig7.png)
+![Fig8](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig8.png)
 
 
 ### 3.2 Implementation
@@ -121,6 +131,9 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 ## 4 Experiments
 
+![Fig9](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig9.png)
+
+
 ### 4.1 Quantitative evaluation
 
 **Cropping ratio**  
@@ -129,12 +142,28 @@ DIFRINT는 2D 방법의 장점을 이어받아 deep frame interpolation라는 �
 
 #### 4.1.1 Quantitative results
 
+![Fig10](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig10.png)
+
+
 ### 4.2 Visual comparison
+
+![Fig11](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig11.png)
+![Fig12](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig12.png)
+
 
 ### 4.3 User study
 
+![Fig13](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig13.png)
+
+
+![Fig14](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig14.png)
+![Fig15](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig15.png)
 
 ## 5 Limitations & Discussion
+
+
+![Fig16](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig16.png)
+
 
 ## 6 Conclusion
 
