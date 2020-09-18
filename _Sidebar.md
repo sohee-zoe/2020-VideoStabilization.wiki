@@ -2,7 +2,7 @@
 * [Introduction](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#1-introduction)
 * [Related Work](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#2-related-work)
 * [Proposed Method: DIFRINT](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#3-proposed-method-difrint)
-  * [Unsupervised learning framework](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#31-unsupervised-learning-frameworkk)
+  * [Unsupervised learning framework](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#31-unsupervised-learning-framework)
   * [Implementation](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#32-implementation)
 * [Experiments](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#4-experiments)
   * [Quantitative evaluation](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#41-quantitative-evaluation)
