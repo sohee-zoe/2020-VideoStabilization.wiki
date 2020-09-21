@@ -172,11 +172,15 @@ learning rate가 0.001이고, mini-batch size가 16 샘플, ![](https://latex.co
 
 
 ### 4.1 Quantitative evaluation
-Video stabilization methods는 일반적으로 세가지 지표: _cropping ratio, distortion value, stability score_로 평가된다.
+Video stabilization methods는 일반적으로 세가지 지표: _cropping_ _ratio,_ _distortion value,_ _stability score_로 평가된다. 각 메트릭에 대해 좋은 결과는 1.0에 가깝다.  
 
-**Cropping ratio**  
-**Distortion value**  
-**Stability score**  
+**Cropping ratio**은 missing view (black) boundaries를 잘라낸 후, 나머지 이미지 영역을 측정한다. 비율이 크면 cropping 횟수가 줄어들기 때문에 비디오 품질이 향상된다. 각 프레임의 입력과 출력 사이의 호모그래피가 맞춰지고 스케일 구성요소가 추출된다. 전체 비디오의 average scale은 cropping ratio metric을 산출한다.  
+
+**Distortion value**은 입력 프레임과 출력 프레임 사이의 호모그래피의 anisotropic scaling을 제공한다. 이 값은 호모그래피의 affine 부분에서 가장 큰 두 고유값의 비율로 계산할 수 있다. 모든 프레임에 대한 호모그래피들 중에서 worst ratio가 distortion value metric으로 선택된다.  
+
+**Stability score**는 출력 비디오의 전반적인 부드러움을 측정한다. 이 메트릭의 경우 주파수 도메인 분석이 사용된다 [Liu et al. 2013b]. camera path는 안정성 값을 계산하는 데 사용된다. 변환 및 회정 구성 요소를 추출하여 두 개의 1D profile signals를 만들 수 있다. 최저 (2~6번째) 주파수 에너지의 합과 총 에너지의 비유을 계산하고 최소값을 취하여 최종 stability score를 얻는다.    
+
+
 
 #### 4.1.1 Quantitative results
 
