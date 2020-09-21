@@ -121,23 +121,58 @@ Iterative frame interpolation으로 시각적 안정성이 강화된다. Fig. 5�
 
 
 #### 3.1.3 Loss functions  
+네트워크 구성 요소를 학습하기 위해 pixel-wise color-based loss function을 사용한다. ![equ](http://latex.codecogs.com/svg.latex?l^{2})-loss는 흐릿한 (blurry) 결과를 만드는 것으로 보고되었기 때문에, 다음과 같이 정의된 ![equ](http://latex.codecogs.com/svg.latex?l^{1})-loss function을 사용한다.   
 
+(1) ![equ](https://latex.codecogs.com/gif.latex?L_1%3D%5Cleft%20%5C%7C%20f_s-%5Chat%7Bh%7D_i%20%5Cright%20%5C%7C_1)  
+
+
+여기서 ![equ](http://latex.codecogs.com/svg.latex?L_{1})은 pseudo-GT frame ![equ](http://latex.codecogs.com/svg.latex?f_{s})와 output frame ![equ](http://latex.codecogs.com/svg.latex?\hat{f}_{i}) 사이의 loss이다. 
+또한 VGG-19의 relu4_3 layer의 반응을 이용하여 perceptual loss function을 고려한다.  
+
+(2) ![equ](https://latex.codecogs.com/gif.latex?L_p%20%3D%20%5Cleft%20%5C%7C%20%5Cphi%20%5Cleft%20%28%20f_%7Bs%7D%20%5Cright%20%29%20-%20%5Cphi%20%5Cleft%20%28%20%5Chat%7Bf%7D_%7Bs%7D%20%5Cright%20%29%20%5Cright%20%5C%7C_2%5E2)  
+
+여기서 ![equ](https://latex.codecogs.com/gif.latex?%5Cphi)는 feature vector를 나타낸다.
+final loss는 ![equ](http://latex.codecogs.com/svg.latex?L_{1})과 ![equ](http://latex.codecogs.com/svg.latex?L_{p})의 합이다.   
+
+(3) ![](https://latex.codecogs.com/gif.latex?L_%7Bout%7D%3DL_1%20&plus;%20L_p)  
+
+final loss ![equ](http://latex.codecogs.com/svg.latex?L_{out})은 전체 네트워크를 학습하기에 충분하지만, 동일한 loss를 ![equ](http://latex.codecogs.com/svg.latex?f_{int})에 적용하여 학습 속도를 높이고 성능을 향상시킬 수 있다는 사실을 알아내었다.  
+
+(4) ![](https://latex.codecogs.com/gif.latex?L_%7Bint%7D%20%3D%20%5Cleft%20%5C%7C%20f_s%20&plus;%20f_%7Bint%7D%20%5Cright%20%5C%7C_1%20&plus;%20%5Cleft%20%5C%7C%20%5Cphi%20%5Cleft%20%28%20f_s%20%5Cright%20%29%20-%20%5Cphi%20%5Cleft%20%28%20f_%7Bint%7D%20%5Cright%20%29%20%5Cright%20%5C%7C_2%5E2)  
+
+![equ](http://latex.codecogs.com/svg.latex?f_{int})는 본질적으로 ![equ](http://latex.codecogs.com/svg.latex?f_{s})를 reconstruct 하는 것을 목표로 하기 때문에 이 loss를 적용하는 것이 안전하며, 실제로 U-Net 구성 요소를 명시적으로 학습한다.
 
 ![Fig7](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig7.png)
 ![Fig8](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig8.png)
 
 
-### 3.2 Implementation
-#### 3.2.1 Training settings
-#### 3.2.2 Testing settings
 
+
+### 3.2 Implementation
+* framework: PyTorch
+* 2개의 NVIDIA Titan X (Maxwell)로 하루 학습
+* 1280x720 프레임은 0.07초가 걸려 거의 실시간으로 15fps를 생성  
+generation process에는 3개의 optical flow estimations, 3개의 warping layers, 그리고 U-Net과 ResNet 구조를 통한 feed forwarding이 모두 포함된다. CUDA의 multi-stream 기능을 사용하면 이전 iteration에서 입력할 두 프레임을 생성한 경우 병렬로 프레임을 생성할 수 있다.  
+
+
+제안된 프레임워크 내에서 optical flow estimator (PWC-Net)은 고정되어있고 (학습 가능하지 않음), 반면에 학습 가능한 네트워크 U-Net과 ResNet은 고속으로 탁월한 품질을 생산하도록 설계되어 있다. Fig. 7에서 볼 수 있듯이, U-Net 아키텍처는 scaled features 중 3개의 skip connections (점선 화살표)을 사용한다. 아키텍처에는 3×3 convolutional layers가 있는 반면, hidden feature channels는 size가 32, 2의 factor로 down/upscaling 된다. 
+U-Net은 intermediate frame ![equ](http://latex.codecogs.com/svg.latex?f_{int})를 생성하고, original frame ![equ](http://latex.codecogs.com/svg.latex?f_{i})가 ![equ](http://latex.codecogs.com/svg.latex?f_{int})쪽으로 warping 되어 ![equ](https://latex.codecogs.com/gif.latex?%5Ctilde%7Bf%7D_i) (초록색)으로 표시된다. 이것들은 concatenate 되고 5개의 residual blocks (파란색)을 가진 ResNet의 입력이 된다. residual blocks은 1×1 convolutional layers (channel size 32)를 사용하여 final output ![](https://latex.codecogs.com/gif.latex?%5Chat%7Bf%7D_i)을 reconstruction 하는 동안 인접 픽셀의 노이즈를 최소화 한다. 또한 1×1 kernels은 feed forward process 속도를 높인다. 게다가, 학습 가능한 전체 구성요소의 all convolutional layers는 gated convolution [Yu et al., 2018] (3×3)을 사용한다. gated convolution은 inpainting task에서 우수한 품질을 보여준다. gated convolution는 각 픽셀 위치와 각 채널에서 동적으로 feature를 선택할 수 있다. gated convolution는 warping 된 후, 구멍이나 unseen regions이 있는 입력 이미지 문제에 매우 적합하다.  
+
+
+#### 3.2.1 Training settings
+learning rate가 0.001이고, mini-batch size가 16 샘플, ![](https://latex.codecogs.com/gif.latex?%5Cbeta%20_1%3D0.9), ![](https://latex.codecogs.com/gif.latex?%5Cbeta%20_2%3D0.999)인 Adam optimizer를 사용하여 256×256 크기의 프레임에 대해 전체 프레임워크를 학습한다. DAVIS dataset [Perazzi et al. 2016]를 사용한다. 이 데이터셋은 다양하고 역동적인 장면들을 담고있고, DIFRINT는 어떠한 GT video set도 필요하지 않기 때문이다. 약 8,000개의 training examples를 활용하여 아키텍처를 200 epoch동안 학습하며, 100 epoch부터 linear decay가 적용된다. 잠재적인 데이터셋 bias를 없애기 위해 full original frames에서 256 × 256 크기의 랜덤 패치를 선택하여 학습 데이터를 augment 한다. 또한 각 패치에 수평 and/or 수직 flip을 랜덤으로 적용한다.
+
+#### 3.2.2 Testing settings
+테스트 하는 동안 전체 해상도 프레임이 프레임워크에 입력되어 안정된 프레임 시퀀스를 생성한다. 이 프레임워크가 더 큰 full resolution image를 더 잘 일반화하는 것으로 관찰되었다. 기본적으로 모든 결과에서 iteration 횟수를 5로 정하고 skip parameter는 2로 설정하였다.
 
 ## 4 Experiments
+방법을 철저히 evaluate 하기 위해, SOTA 방법과 광범위한 비교를 수행한다. 시각적 비교, ablation study 시각화를 제공한다. 마지막으로 상업적 방법에 대한 사용자 선호도 연구를 수행한다. 640 × 360, 1280 × 720, 그리고 1920 × 1080 해상도의 결과가 포함된 supplementary video에서 full video results를 찾을 수 있다.
 
 ![Fig9](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig9.png)
 
 
 ### 4.1 Quantitative evaluation
+Video stabilization methods는 일반적으로 세가지 지표: _cropping ratio, distortion value, stability score_로 평가된다.
 
 **Cropping ratio**  
 **Distortion value**  
