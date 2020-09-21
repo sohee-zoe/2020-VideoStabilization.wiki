@@ -184,28 +184,43 @@ Video stabilization methods는 일반적으로 세가지 지표: _cropping_ _rat
 
 #### 4.1.1 Quantitative results
 
+우리는 첨단 기술과 상업용 알고리즘을 포함한 총 13개의 기준선을 비교했다. 우리는 총 25개의 공개적으로 이용 가능한 비디오 [Liu et al. 2013b]를 평가에 사용했다. 공간 제한으로 인해 그림. 8의 결과와 비교하여 상위 성과 baseline(including one deep online method and three 2D methods)의 대표적인 12개 결과를 보여 준다. 대표 결과는 상위 성과 기준선과의 비교를 가장 많이 포함하고 있기 때문에[Liu et al. 2017]다음과 같이 선정되었다. 그에 따라 결과를 제시한다. 25개의 비디오를 사용하여 13개의 기준선과 비교하려면 보충 자료를 참조하라. 실제 비디오 비교는 당사의 보충 비디오를 참조하라. 앞서 언급한 측정 지표에 대한 코드를 구현하고 그 유효성을 확인하기 위해 여러개의 공개된 비디오 결과에 대해 온전한 상태 점검을 실시하고 지속적으로 보고된 점수를 획득했다.
+
+우리의 방법이 보여진 12개의 비디오 중 대다수를 위한 최고의 성능을 보여 준다는 것을 알 수 있다. 특히 이 방법은 자르기 비율이 1.0이며 모든 비디오에 대해 왜곡 값을 1.0에 가깝게 유지한다. 우리의 방법은 대다수의 비디오에서 가장 높은 안정성 점수와 몇가지 비슷한 결과를 보여 준다.
+
+
 ![Fig10](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig10.png)
 
 
 ### 4.2 Visual comparison
+질량적 평가를 위해, SOTA와 시각적으로 비교한다. Fig. 9는 [Liu et al. 2013b], [Grundmann et al. 2011], [Liu et al. 2016] 방법을 사용하여 세 개의 비디오에서 안정화된 프레임의 예를 보여준다. 해당 입력 프레임과 비교하여 세 가지 기준 모두 어느 정도의 cropping 및 enlargement (확대) effect를 가지고 있는 반면, DIFRINT는 그렇지 않다. 마치 카메라가 비디오 프레임을 안정화하기 위해 움직인 것처럼 보이며, 그것등를 잘라내는 대신 보이지 않는 영역을 만들어낸다. 보이지 않는 지역의 생성을 Fig. 14에서 자세히 볼 수 있다. deep iterative frame interpolation의 결과로, 해당 입력 프레임에서 볼 수 없는 영상 경계의 내용을 생성할 수 있다.
 
 ![Fig11](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig11.png)
 ![Fig12](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig12.png)
 
+안정화를 위해  frame interpolation 기법을 사용하기 때문에, 전체 이미지 외곡이 상당히 낮다. DIFRINT를 Fig. 10의 SOTA [Wang et al. 2018]와 비교한다. DIFRINT는 왜곡이 적고 더 많은 원본 내용을 포함하는 것을 볼 수 있다.  
+
+ablation study로서, perceptual loss의 영향을 ![equ](http://latex.codecogs.com/svg.latex?l^{1})-loss function만을 사용한 것과 비교하였다. perceptual loss을 사용하면 stabilization metrics (cropping ratio, distortion value, and stability score) 측면에서 약간의 (한계적인) 개선이 보였다. 대조적으로 추가적인 perceptual loss를 사용하여 Fig. 15와 같이 시각적 품질이 개선되었음을 보여준다. 반복적인 reconstruction으로 인해, ![equ](http://latex.codecogs.com/svg.latex?l^{1})-loss만 사용하면 경계 근처에 흐릿하고 어두운 아티팩트가 발생한다. 또한 정량적 ablation study를 다양한 반복 횟수와 skip parameter에 대해 수행한다.
+
 
 ### 4.3 User study
+상업적 알고리즘에 대해 평가하기 위해 Adobe Premiere Pro CC 2017에서 warp stabilizer, YouTube stabilizer [Grundmann et al. 2011]와 비교한다.  
 
 ![Fig13](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig13.png)
 
+먼저 [Xu et al. 2018]에서 수행한 category-wise 비교를 Fig. 11에 나타난 6개의 카테고리로 수행한다: _Regular,_ _Crowd,_ _Parallax,_ _Quick_ _Rotation,_ Running,_ and _Zooming_. 6개의 카테고리에는 많은 이동하는 사람, 큰 시차, 빠른 카메라 회전, 달리기로 인한 심한 흔들림, 확대 축소로 인한 흔들림을 포함하는 어려운 시나리오가 포함된다. DIFRINT가 전반적으로 더 나은 성능을 보여준다. 특히 Running 카테고리와 같이 심한 흔들림이 있는 까다로운 장면의 경우 상업 알고리즘은 연속적인 missing view를 보완하기 위해 여백을 광범위하게 cropping 하는 것을 보여준다. 이와는 대조적으로 Fig. 12에서 보듯이, DIFRINT는 중요한 내용을 유지한다. 게다가, 상업적인 방법이 특히 심하게 흔들리는 비디오 부분에서 약간의 흔들리는 아티팩트와 왜곡을 유발하는 것을 알 수 있다.  
+user study는 42명의 참가자들을 대상으로 Adobe Premiere, Robust L1 (YouTube)와 DIFIRNT의 선호도 테스트를 실시했다. 선호도 결과는 Fig. 13과 같다. DIFRINT가 대다수의 선호도를 가지고 있다는 것을 관찰할 수 있다.
 
 ![Fig14](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig14.png)
 ![Fig15](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig15.png)
 
 ## 5 Limitations & Discussion
+DIFIRNT의 장점은 사용자가 원하는 대로 방복 횟수와 skip parameter를 조정할 수 있다는 것이다 (획일적인 방법 대신 조작의 자유 제공). 그러나 모든 모션 유형에 linear interpolation을 수행한다. 가능한 추후 연구에는 다른 비디오 세그먼트의 모션 유형을 동적으로 결정하고 그에 따라 안정화를 적용하는 것이다. 간단한 방법은 프레임 간 호모그래피를 통해 카메라 흔들림의 양을 측정하고 불안정성 정도에 따라 각 세그먼트에 다른 수의 안정화 반복을 적용하는 것이다.  
 
+접근 방식의 또 다른 제한 사항은 심하게 흔들리는 동영상의 이미지의 경계가 흐릿하게 될 수 있다는 것이다. 카메라가 심하게 흔들리면 보이지 않는 큰 영역이 발생하기 때문에 이전 방법에서는 큰 영역을 잘라내는 경향이 있으며, 반면에 프레임 경계에 흐릿한 아티팩트가 나타난다. Fig. 16은 챌린지 비디오의 실패 사례로서 심각한 모호함의 예를 보여준다. 추후 연구는 여러 인접한 프레임을 명시적으로 이용하여 보이지 않는 큰 영역을 재구성하는ㄱ ㅓㅅ이다. 문제는 메모리 문제를 처리하는 동시에 재구성 품질을 달성하는 것이다.
 
 ![Fig16](https://github.com/soraennon/VideoStabilization/blob/master/DIFRINT/figure/Fig16.png)
 
 
 ## 6 Conclusion
-
+사용자가 개인 비디오에 비디오 안정화를 적용하기로 결정할 때, 사용자는 현재 어느 정도의 자르기와 확대를 고려해야 하며, 이것은 콘텐츠의 손실과 원하지 않는 확대 효과로 이어진다. 불필요한 영향 없이 개인 동영상을 안정시키는 것을 목표로 하는 방법을 제안한다. 또한 DIFRINT의 경량 프레임워크는 실시간에 가까운 컴퓨터 속도를 제공한다. 이 방법은 반복 프레임 보간을 통한 비디오 안정화에 대한 감독되지 않은 깊은 학습 접근 방식으로, 시각적 왜곡이 적은 전체 프레임 비디오를 안정화하는 것이다. 제안된 방법에서 우리는 반복 프레임 보간법이 비디오 안정화 작업에 유용한 것으로 간주되기를 바란다.
