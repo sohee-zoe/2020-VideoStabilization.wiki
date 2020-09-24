@@ -9,4 +9,7 @@
   * [4.2 Visual comparison](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#42-visual-comparison)
   * [4.3 User study](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#43-user-study)
 * [5 Limitations & Discussion](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#5-limitations--discussion)
-* [6 Conclusion](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#6-conclusion)
+* [6 Conclusion](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#6-conclusion)  
+
+
+##[Adversarial StabNet](https://github.com/soraennon/VideoStabilization/wiki/Deep-Video-Stabilization-Using-Adversarial-Networks)
