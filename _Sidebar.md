@@ -12,4 +12,4 @@
 * [6 Conclusion](https://github.com/soraennon/VideoStabilization/wiki/DIFRINT,-TOG20-Review#6-conclusion)  
 
 
-##[Adversarial StabNet](https://github.com/soraennon/VideoStabilization/wiki/Deep-Video-Stabilization-Using-Adversarial-Networks)
+**[Adversarial StabNet](https://github.com/soraennon/VideoStabilization/wiki/Deep-Video-Stabilization-Using-Adversarial-Networks)**
